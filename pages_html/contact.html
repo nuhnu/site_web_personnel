@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Ahmed FEKI</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <script type="text/javascript" src="../js/langue.js"></script>
+    <script type="text/javascript" src="../js/contact.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark entete-nav sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="../index.html">Ahmed FEKI</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                        <li class="nav-item"><a class="nav-link" href="../index.html" data-t="nav_accueil">Accueil</a></li>
+                        <li class="nav-item"><a class="nav-link" href="parcours.html" data-t="nav_parcours">Parcours</a></li>
+                        <li class="nav-item"><a class="nav-link" href="competences.html" data-t="nav_competences">Compétences</a></li>
+                        <li class="nav-item"><a class="nav-link" href="experiences.html" data-t="nav_experiences">Expériences</a></li>
+                        <li class="nav-item"><a class="nav-link" href="manifestations.html" data-t="nav_manifestations">Manifestations</a></li>
+                        <li class="nav-item"><a class="nav-link" href="matieres.html" data-t="nav_matieres">Matières &amp; Projets</a></li>
+                        <li class="nav-item"><a class="nav-link" href="passions.html" data-t="nav_passions">Passions</a></li>
+                        <li class="nav-item"><a class="nav-link" href="quiz.html" data-t="nav_quiz">Quizz</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="contact.html" data-t="nav_contact">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link" href="temoignage.html" data-t="nav_temoignage">Témoignage IIT</a></li>
+                        <li class="nav-item dropdown ms-lg-2">
+                            <a class="nav-link dropdown-toggle texte-or" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Paramètres / Langue">
+                                <i class="bi bi-gear-fill"></i> <span id="lang-badge" class="small fw-bold">FR</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" onclick="changerLangue('fr'); return false;">Français (FR)</a></li>
+                                <li><a class="dropdown-item" href="#" onclick="changerLangue('en'); return false;">English (EN)</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container my-4">
+        <div class="row g-4">
+            <aside class="col-lg-4">
+                <div class="carte-principale p-4 h-100">
+                    <h2 class="titre-section h5" data-t="con_coord">Coordonnées directes</h2>
+                    <address class="mb-0">
+                        <p class="small mb-2"><i class="bi bi-envelope-fill texte-or me-2"></i><strong data-t="idx_email">Email :</strong> <a href="mailto:fki.ahmed05@gmail.com" class="texte-or text-decoration-none">fki.ahmed05@gmail.com</a></p>
+                        <p class="small mb-2"><i class="bi bi-telephone-fill texte-or me-2"></i><strong data-t="idx_tel">Téléphone :</strong> +216 94 989 824</p>
+                        <p class="small mb-2"><i class="bi bi-geo-alt-fill texte-or me-2"></i><strong data-t="idx_ville">Adresse :</strong> <span data-t="idx_ville_val">Sfax, Tunisie</span></p>
+                        <p class="small mb-2"><i class="bi bi-linkedin texte-or me-2"></i><strong>LinkedIn :</strong> contact-ahmed-feki</p>
+                        <p class="small mb-0"><i class="bi bi-github texte-or me-2"></i><strong>GitHub :</strong> nuhnu</p>
+                    </address>
+                </div>
+            </aside>
+
+            <section class="col-lg-8">
+                <div class="carte-principale p-4">
+                    <h1 class="titre-section h3" data-t="con_titre">Envoyer un message</h1>
+                    <p data-t="con_intro">Remplissez le formulaire ci-dessous pour m'envoyer un email :</p>
+
+                    <form name="formulaireContact" action="mailto:fki.ahmed05@gmail.com" method="post" enctype="text/plain" onsubmit="return validerFormulaire()">
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="nom" class="form-label text-white" data-t="con_nom">Nom :</label>
+                                <input type="text" class="form-control champ-sombre" name="nom" id="nom" placeholder="Votre nom" data-t-ph="con_ph_nom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="prenom" class="form-label text-white" data-t="con_prenom">Prénom :</label>
+                                <input type="text" class="form-control champ-sombre" name="prenom" id="prenom" placeholder="Votre prénom" data-t-ph="con_ph_prenom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="email" class="form-label text-white" data-t="con_email">Adresse Email :</label>
+                                <input type="email" class="form-control champ-sombre" name="email" id="email" placeholder="exemple@domaine.com" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="tel" class="form-label text-white" data-t="con_tel">Téléphone (optionnel) :</label>
+                                <input type="tel" class="form-control champ-sombre" name="tel" id="tel" placeholder="+216 ...">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="sujet" class="form-label text-white" data-t="con_sujet">Sujet :</label>
+                            <select name="sujet" id="sujet" class="form-select liste-sombre">
+                                <option value="" data-t="con_opt_0">-- Choisir un sujet --</option>
+                                <option value="Stage" data-t="con_opt_1">Proposition de stage</option>
+                                <option value="Projet" data-t="con_opt_2">Collaboration sur un projet</option>
+                                <option value="Information" data-t="con_opt_3">Demande d'information</option>
+                                <option value="Autre" data-t="con_opt_4">Autre</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="msg" class="form-label text-white" data-t="con_msg">Message :</label>
+                            <textarea name="message" id="msg" rows="5" class="form-control champ-sombre" placeholder="Écrivez votre message ici..." data-t-ph="con_ph_msg" required></textarea>
+                        </div>
+
+                        <input type="submit" class="btn bouton-or me-2" value="Envoyer" data-t-val="con_btn_send">
+                        <input type="reset" class="btn btn-secondary" value="Effacer" data-t-val="con_btn_reset">
+                    </form>
+
+                    <div id="zone-confirmation" class="alert alert-success mt-4"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="pied-page py-3 mt-4 text-center small">
+        <div class="container">
+            <p class="mb-1" data-t="footer_1">&copy; 2026 &ndash; Ahmed FEKI | Étudiant 1ère année Génie Informatique &ndash; IIT Sfax</p>
+            <p class="mb-0"><span data-t="footer_2">Portfolio Personnel &ndash;</span> <a href="mailto:fki.ahmed05@gmail.com">fki.ahmed05@gmail.com</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
